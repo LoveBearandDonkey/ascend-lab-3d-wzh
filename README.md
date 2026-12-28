@@ -2,7 +2,7 @@
 
 **昇腾集群 3D 交互实验室**是一款面向开发者的可视化工具。打开浏览器，就能查看超节点的整柜布局，沿光纤追踪互联路径，抽出计算刀片，深入 NPU 内部观察计算单元和数据通路。
 
-[进入 3D 实验室](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-256)　·　[直接拆解昇腾 950DT](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-256/npu)
+[进入 3D 实验室](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256)　·　[直接拆解昇腾 950DT](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256/npu)
 
 ![Atlas 950 SuperPoD 机柜全景](tour-images/01-overview.png)
 
@@ -12,7 +12,7 @@
 
 点击左上角的机型名称，可以在 Atlas 950 SuperPoD、Atlas 950 SuperPoD Flex、Atlas 850 等系列的 17 种配置间切换，其中包含部分规划示例。
 
-以 128 卡的 Atlas 950 SuperPoD Flex 为例，[高密版](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-flex-128-2+1)采用 2 个计算柜和 1 个互联柜，[灵活版](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-flex-128-4+2)采用 4 个计算柜和 2 个互联柜。切换后可对比节点分布和柜顶布线。
+以 128 卡的 Atlas 950 SuperPoD Flex 为例，[高密版](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-2+1)采用 2 个计算柜和 1 个互联柜，[灵活版](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-4+2)采用 4 个计算柜和 2 个互联柜。切换后可对比节点分布和柜顶布线。
 
 ## 链路查看｜沿光纤定位两端光口
 
@@ -20,7 +20,7 @@
 
 ![柜间光纤路径与两端端口](tour-images/02-link.png)
 
-*图 2　[查看这条光路](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-1024-16+2/split/R16-L1.04-P17)。橙线从计算柜 R16 的 L1.04 刀片 P17 端口连至互联柜 U01 的 S08 交换机 P121 端口。*
+*图 2　[查看这条光路](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-1024-16+2/split/R16-L1.04-P17)。橙线从计算柜 R16 的 L1.04 刀片 P17 端口连至互联柜 U01 的 S08 交换机 P121 端口。*
 
 ## 设备拆解｜从整柜到单块刀片
 
@@ -34,27 +34,27 @@
 
 ## 芯片拆解｜从封装进入 AI Core
 
-在[芯片拆解](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-256/npu)中可分层查看计算裸片、片上内存、中介层等封装部件。切换芯片规格和计算精度，右侧会同步显示单颗 NPU、计算刀片和整柜的理论峰值算力。
+在[芯片拆解](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256/npu)中可分层查看计算裸片、片上内存、中介层等封装部件。切换芯片规格和计算精度，右侧会同步显示单颗 NPU、计算刀片和整柜的理论峰值算力。
 
 ![昇腾 950DT 封装分层与算力面板](tour-images/04-package.png)
 
 *图 4　昇腾 950DT 封装结构。点击任一部件，可以单独查看该层。*
 
-进入[计算裸片（AI Die）](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-256/npu?layer=die&die=1&core=29)，点选任一 AI Core，就能放大查看 Cube 矩阵计算单元、Vector 向量计算单元和片上存储。选中具体模块，可查看其功能和数据流向。
+进入[计算裸片（AI Die）](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256/npu?layer=die&die=1&core=29)，点选任一 AI Core，就能放大查看 Cube 矩阵计算单元、Vector 向量计算单元和片上存储。选中具体模块，可查看其功能和数据流向。
 
 ![AI Core 内部计算与存储单元](tour-images/05-core.png)
 
-*图 5　[进入 AI Core](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-256/npu?layer=core&die=1&core=29)。橙框标出 Cube，右侧标明输入来自 L0A、L0B，计算结果写入 L0C。*
+*图 5　[进入 AI Core](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256/npu?layer=core&die=1&core=29)。橙框标出 Cube，右侧标明输入来自 L0A、L0B，计算结果写入 L0C。*
 
 ## 算子演示｜查看卡间通信和片上计算
 
 **卡间通信**　支持 AllReduce、AllGather、AlltoAll 等算子。切换同节点、同柜跨节点和跨柜三种部署方式，可以逐轮查看数据经过的 NPU、光口和交换设备，并对照各段链路的带宽与理论传输时间。
 
-**片上计算**　支持 MatMul、RMSNorm、[Attention](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-flex-128-4+2/operator/attention/node) 等算子。暂停动画并逐步播放，可观察数据装载、计算和写回分别用到了哪些硬件单元。
+**片上计算**　支持 MatMul、RMSNorm、[Attention](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-4+2/operator/attention/node) 等算子。暂停动画并逐步播放，可观察数据装载、计算和写回分别用到了哪些硬件单元。
 
 ![Atlas 950 SuperPoD Flex 跨柜通信演示](tour-images/06-communication.png)
 
-*图 6　[查看跨柜通信](https://mengchengtang.github.io/ascend-lab-3d/?v=43#950-flex-128-4+2/comm/alltoall/cross)。选中一对收发卡，左侧高亮连接路径，右侧按传输顺序列出所经端口。*
+*图 6　[查看跨柜通信](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-4+2/comm/alltoall/cross)。选中一对收发卡，左侧高亮连接路径，右侧按传输顺序列出所经端口。*
 
 **操作提示**　建议使用电脑浏览器。鼠标左键拖动旋转，右键拖动平移，滚轮缩放。讨论具体接线时，可通过「复制光路」分享链接，同事打开后即可定位到对应端口。
 
