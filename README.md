@@ -8,9 +8,11 @@
 
 *图 1　Atlas 950 SuperPoD 256 卡配置。中央为灵衢互联柜，两侧各有两台液冷计算柜。*
 
+[技术资料与 17 组改动对照](docs/calibration.md)　·　[950 互联刀片的四口分组](docs/pic.md)
+
 ## 集群概览｜对比超节点配置
 
-点击左上角的机型名称，可以在 Atlas 950 SuperPoD、Atlas 950 SuperPoD Flex、Atlas 850 等系列的 17 种配置间切换，其中包含部分规划示例。
+点击左上角的机型名称，可以在 Atlas 950 SuperPoD、Atlas 950 SuperPoD Flex、Atlas 850 等系列的 17 种配置间切换，其中 8192 卡为扩展示意。
 
 以 128 卡的 Atlas 950 SuperPoD Flex 为例，[高密版](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-2+1)采用 2 个计算柜和 1 个互联柜，[灵活版](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-4+2)采用 4 个计算柜和 2 个互联柜。切换后可对比节点分布和柜顶布线。
 
@@ -21,6 +23,8 @@
 ![柜间光纤路径与两端端口](tour-images/02-link.png)
 
 *图 2　[查看这条光路](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-1024-16+2/split/R16-L1.04-P17)。橙线从计算柜 R16 的 L1.04 刀片 P17 端口连至互联柜 U01 的 S08 交换机 P121 端口。*
+
+在 Atlas 850E 64 卡的「柜内总线」中选择上层 NPU 05 和 P2，点击橙线终点可定位前面板第 02 口。切到 768 卡时，节点经 ACC 电缆接入 Box B，再经光纤汇聚到 Box C。端口配对为教学示例。
 
 ## 设备拆解｜从整柜到单块刀片
 
@@ -42,6 +46,8 @@
 
 进入[计算裸片（AI Die）](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256/npu?layer=die&die=1&core=29)，点选任一 AI Core，就能放大查看 Cube 矩阵计算单元、Vector 向量计算单元和片上存储。选中具体模块，可查看其功能和数据流向。
 
+AI Core 使用各裸片内的行列坐标。UB0、UB1 分别表示两个向量单元的本地存储（Unified Buffer）。链路视图里的 UB 指灵衢互联（Unified Bus）。
+
 ![AI Core 内部计算与存储单元](tour-images/05-core.png)
 
 *图 5　[进入 AI Core](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-256/npu?layer=core&die=1&core=29)。橙框标出 Cube，右侧标明输入来自 L0A、L0B，计算结果写入 L0C。*
@@ -55,6 +61,10 @@
 ![Atlas 950 SuperPoD Flex 跨柜通信演示](tour-images/06-communication.png)
 
 *图 6　[查看跨柜通信](https://mengchengtang.github.io/ascend-lab-3d/?v=44#950-flex-128-4+2/comm/alltoall/cross)。选中一对收发卡，左侧高亮连接路径，右侧按传输顺序列出所经端口。*
+
+## 代码单步｜跟随一次算子调用
+
+在「代码单步」中逐行前进，对照 Python API、算子与设备位置。切换到通信步骤，可查看分段传输量和理论时间。数据流用于讲解执行过程，时延与利用率均为模拟值。
 
 **操作提示**　建议使用电脑浏览器。鼠标左键拖动旋转，右键拖动平移，滚轮缩放。讨论具体接线时，可通过「复制光路」分享链接，同事打开后即可定位到对应端口。
 

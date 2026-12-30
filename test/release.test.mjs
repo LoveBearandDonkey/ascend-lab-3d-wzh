@@ -4,6 +4,30 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
 const html = readFileSync('index.html', 'utf8')
+const readme = readFileSync('README.md', 'utf8')
+
+test('README 保留九个已分享的 Pages 地址，包括查询串和片段', () => {
+  const prefix = 'https://mengchengtang.github.io/ascend-lab-3d/?v=44#'
+  const routes = [
+    '950-256', '950-256/npu', '950-flex-128-2+1', '950-flex-128-4+2',
+    '950-1024-16+2/split/R16-L1.04-P17',
+    '950-256/npu?layer=die&die=1&core=29',
+    '950-256/npu?layer=core&die=1&core=29',
+    '950-flex-128-4+2/operator/attention/node',
+    '950-flex-128-4+2/comm/alltoall/cross',
+  ]
+  for (const route of routes) assert.ok(readme.includes('](' + prefix + route + ')'), route)
+})
+
+test('脚本、样式和图片均可从单个 HTML 读取', () => {
+  assert.ok(/<script\b[^>]*>\s*\S[\s\S]+<\/script>/i.test(html))
+  assert.ok(/<style\b[^>]*>\s*\S[\s\S]+<\/style>/i.test(html))
+  const files = /<(?:script|link|img|source|iframe|video|audio)\b[^>]*?\s(?:src|href|srcset)\s*=\s*["']?([^\s"'>]+)/gi
+  for (const [, path] of html.matchAll(files)) assert.match(path, /^(?:data:|#)/)
+  assert.ok(!/@import\b|\burl\(\s*["']?(?!["'#\s]|data:)|\bimport\s*\(/i.test(html))
+  // 代码演示可选的本机 Python 接口。浏览器推演无需此服务。
+  for (const [, path] of html.matchAll(/\bfetch\(\s*["']([^"']+)["']/g)) assert.equal(path, '/step')
+})
 
 test('硬件资料限于官方产品、技术文档和图库，不引用新闻', () => {
   const allowed = {
