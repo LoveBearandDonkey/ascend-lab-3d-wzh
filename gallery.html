@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>3D 元件陈列馆 · 昇腾集群</title>
+  <link rel="icon" type="image/svg+xml" href="gallery/mark.svg">
+  <link rel="stylesheet" href="gallery/gallery.css">
+  <script defer src="gallery/catalog.js"></script>
+  <script defer src="gallery/gallery.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button menu" data-icon="menu" aria-label="打开分类目录" aria-controls="sidebar"></button>
+    <div class="brand">
+      <img src="gallery/ascend.svg" alt="Ascend" width="105" height="40">
+      <span>3D 元件陈列馆</span>
+    </div>
+    <div class="actions">
+      <button id="guide" data-icon="help" aria-label="操作指南"><span>操作指南</span></button>
+      <a href="index.html" class="lab" data-icon="external"><span>进入实验室</span></a>
+    </div>
+  </header>
+  <dialog id="sidebar" aria-labelledby="directory">
+    <div class="side-head">
+      <h2 id="directory">分类目录</h2>
+      <button class="icon-button menu" data-icon="close" data-dismiss aria-label="关闭分类目录"></button>
+    </div>
+    <nav id="categories" aria-label="元件分类"></nav>
+    <div class="drawing" aria-hidden="true"></div>
+  </dialog>
+  <main>
+    <div class="toolbar">
+      <div class="heading"><h1 id="title">全部元件</h1><span id="total" aria-live="polite"></span></div>
+      <div class="tools">
+        <div class="search" data-icon="search" role="search">
+          <input id="search" type="search" placeholder="搜索元件名称、型号" autocomplete="off" aria-label="搜索元件名称、型号">
+          <kbd>/</kbd>
+          <button data-icon="close" id="clear" aria-label="清空搜索" hidden></button>
+        </div>
+        <div class="switch" role="group" aria-label="显示方式">
+          <button data-view="grid" data-icon="grid" title="宫格视图" aria-label="宫格视图" aria-pressed="true"></button>
+          <button data-view="list" data-icon="list" title="列表视图" aria-label="列表视图" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript 查看元件。</noscript>
+    <section id="exhibits" class="grid" aria-labelledby="title"></section>
+    <section class="empty" hidden>
+      <i></i>
+      <h2></h2>
+      <p></p>
+      <button class="outline">查看全部元件</button>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="name">
+    <div class="stage">
+      <div class="viewport">
+        <iframe title="可旋转、缩放的三维模型"></iframe>
+      </div>
+      <div id="poster">
+        <img alt="">
+        <div role="status"></div>
+      </div>
+      <div class="stage-top">
+        <button class="icon-button favorite" data-icon="star" aria-label="收藏元件" aria-pressed="false"></button>
+        <button class="icon-button" data-icon="close" data-dismiss aria-label="关闭详情" autofocus></button>
+      </div>
+      <div class="controls" role="group" aria-label="模型操作">
+        <button data-command="out" data-icon="minus" aria-label="缩小" title="缩小"></button>
+        <button data-command="in" data-icon="plus" aria-label="放大" title="放大"></button>
+        <span></span>
+        <button data-command="reset" data-icon="reset" aria-label="重置视角" title="重置视角 (R)"></button>
+        <button data-command="spin" data-icon="rotate" aria-label="自动旋转" title="自动旋转" aria-pressed="false"></button>
+        <button data-command="detail" data-icon="layers" aria-pressed="false" hidden><b></b></button>
+      </div>
+      <div class="hints"><span data-icon="pointer">拖动旋转</span><span data-icon="mouse">滚轮缩放</span><span data-icon="move">右键平移</span></div>
+    </div>
+    <aside class="info">
+      <div class="copy">
+        <div id="category"></div>
+        <h2 id="name"></h2>
+        <p id="model"></p>
+        <hr>
+        <h3>功能说明</h3>
+        <p id="description"></p>
+        <h3 data-icon="eye">观察提示</h3>
+        <p id="tip"></p>
+        <small>设备结构与布局为教学示意。</small>
+      </div>
+      <div class="paging">
+        <button data-step="-1" data-icon="left" title="上一件 (←)">上一件</button>
+        <span id="position" aria-live="polite"></span>
+        <button data-step="1" data-icon="right" title="下一件 (→)">下一件</button>
+      </div>
+    </aside>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="help-head">
+      <h2 id="help-title">操作指南</h2>
+      <button class="icon-button" data-icon="close" data-dismiss aria-label="关闭指南"></button>
+    </div>
+    <dl>
+      <dt data-icon="search">查找元件</dt>
+      <dd>选择分类，或按 / 搜索名称、型号和分类。点星标把元件加入「我的收藏」，收藏保存在当前浏览器。</dd>
+      <dt data-icon="rotate">查看模型</dt>
+      <dd>点击元件打开大图。拖动旋转，滚轮缩放，右键拖动平移。触屏可单指旋转，双指缩放或平移。部分模型可展开结构或卸下散热组件。</dd>
+      <dt data-icon="keyboard">快捷操作</dt>
+      <dd>按 ← 或 → 浏览上一件、下一件，按 R 重置视角，按 Esc 关闭弹窗。</dd>
+    </dl>
+    <p>模型源自昇腾集群 3D 交互实验室，设备结构、布线和数据通路均为示意。</p>
+  </dialog>
+</body>
+</html>

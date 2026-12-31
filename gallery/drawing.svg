@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 220" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="36" height="18" patternUnits="userSpaceOnUse">
+      <path d="m0 9 18-9 18 9-18 9z" stroke="#e9edf3" stroke-width=".75"/>
+    </pattern>
+    <pattern id="pads" width="8" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h2m2 2h2" stroke="#abbacd"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".62" stop-color="white"/>
+    </linearGradient>
+    <mask id="wash"><rect width="240" height="220" fill="url(#fade)"/></mask>
+    <g id="pcb">
+      <path fill="#f6f8fb" d="m44 0 76 38 76-38v5l-76 38-76-38zm76 38v5"/>
+      <path fill="#fff" d="m44 0 76-38 76 38-76 38z"/>
+      <path stroke-width=".65" d="m50 0 70-35 70 35-70 35z"/>
+    </g>
+    <g id="leads" stroke-width=".85">
+      <path d="m57 144-28 14H15L0 166m63-19-31 16H20L0 173m69-23-46 23h-9L0 180m75-27-27 14v5l-48 24m81-40-27 14v5L0 202m87-43-27 14v6l-19 9m52-26-20 10v10l-76 38"/>
+      <circle cx="41" cy="188" r="1.8" fill="white"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" mask="url(#wash)" d="M0 0h240v220H0z"/>
+  <g stroke="#bdc9d9" stroke-width=".9">
+    <use xlink:href="#leads"/><use xlink:href="#leads" transform="translate(240 0) scale(-1 1)"/>
+    <path stroke-dasharray="3 4" d="M44 71v91m152-91v91M120 12v190"/>
+    <use xlink:href="#pcb" y="131"/>
+    <path fill="url(#pads)" d="m57 131 63-31 63 31-63 31z"/>
+    <use xlink:href="#pcb" y="115"/>
+    <path fill="#f5f7fa" d="m64 115 56-28 56 28-56 28z"/>
+    <path d="m73 115 47-23 47 23-47 23zM44 120v11m152-11v11m-76 27v10" stroke-dasharray="2 2"/>
+    <g stroke="#e7939a">
+      <path fill="#fff6f6" d="m59 92 61-30 61 30v4l-61 31-61-31zm0 0 61 31 61-31m-61 31v4"/>
+      <path fill="#fff" d="m59 92 61-30 61 30-61 31z"/>
+      <path d="m68 92 52-25 52 25-52 26zM84 84l52 26m-35-34 52 26m-17-27-52 26m69-18-52 26"/>
+    </g>
+    <path d="M59 60v32m122-32v32M59 96v19m122-19v19m-61-18v26" stroke-dasharray="3 3"/>
+    <path fill="#f8fafc" d="m59 62 61-31 61 31v8l-61 31-61-31zm0 0 61 31 61-31m-61 31v8"/>
+    <path fill="white" d="m59 62 61-31 61 31-61 31z"/>
+    <path d="m68 62 52-26 52 26-52 26z"/>
+    <path fill="#f3f6fa" stroke-width=".8" d="m78 62 19-9 20 10-19 9zm23-11 19-10 20 10-19 10zm1 23 19-9 18 9-19 9zm23-11 19-10 18 9-19 10z"/>
+    <circle cx="44" cy="115" r="2" fill="#fff"/>
+    <circle cx="196" cy="115" r="2" fill="#fff"/>
+    <path stroke="#e7939a" d="M42 71h5m-2.5-2.5v5M192 48h5m-2.5-2.5v5m-77 144h5m-2.5-2.5v5"/>
+  </g>
+</svg>
